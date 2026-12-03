@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Urejevalnik grafik s citati za Vegova sliši.">
+  <meta name="theme-color" content="#201d25">
+  <title>Vegova sliši · Urejevalnik citatov</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="artwork.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame"><span>Vegova sliši</span><span class="masthead-detail">Urejevalnik citatov</span></div>
+  </header>
+  <main class="frame workspace">
+    <form id="editor" class="editor" aria-labelledby="editor-heading">
+      <div class="section-heading">
+        <h1 id="editor-heading">Uredi citat</h1>
+        <label class="sr-only" for="example">Naloži primer</label>
+        <select id="example">
+          <option value="">Naloži primer</option>
+          <option value="zver">Zver · nem.</option>
+          <option value="orehek">Orehek · ele.</option>
+          <option value="omahna">Omahna · fiz.</option>
+        </select>
+      </div>
+      <label for="quote">Citat</label>
+      <textarea id="quote" rows="5" maxlength="800" placeholder="Vpiši citat. Z Enter dodaš prelom vrstice." required></textarea>
+      <div class="field-row">
+        <div>
+          <label for="initials">Začetnice profesorja</label>
+          <input id="initials" type="text" maxlength="18" placeholder="A. B." autocomplete="off" required>
+        </div>
+        <div>
+          <label for="subject">Predmet</label>
+          <div class="subject-control">
+            <span id="swatch" aria-hidden="true"></span>
+            <select id="subject">
+              <option value="rač">Računalništvo</option>
+              <option value="ele">Elektrotehnika</option>
+              <option value="slo">Slovenščina</option>
+              <option value="nem">Nemščina</option>
+              <option value="ang">Angleščina</option>
+              <option value="mat">Matematika</option>
+              <option value="kem">Kemija</option>
+              <option value="špo">Športna vzgoja</option>
+              <option value="fiz">Fizika</option>
+              <option value="geo">Geografija</option>
+              <option value="zgo">Zgodovina</option>
+              <option value="bio">Biologija</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Oblikovanje</legend>
+        <label class="checkbox" for="auto">
+          <input type="checkbox" id="auto" checked>
+          Samodejna velikost in razmik
+        </label>
+        <div class="slider">
+          <label for="size">Velikost besedila</label>
+          <output id="size-value" for="size"></output>
+          <input id="size" type="range" min="6" max="54" step="any" value="31.75" disabled>
+        </div>
+        <div class="slider">
+          <label for="spacing">Razmik med vrsticami</label>
+          <output id="spacing-value" for="spacing"></output>
+          <input id="spacing" type="range" min="0.75" max="1.7" step="0.01" value="1.30" disabled>
+        </div>
+      </fieldset>
+      <details>
+        <summary>Pisava Party LET</summary>
+        <label for="font">Odpri datoteko pisave</label>
+        <input id="font" type="file" accept=".ttf,.otf,.woff,.woff2">
+        <p>Datoteka ostane v brskalniku. Za enak prikaz besedila v izvoženem SVG-ju mora biti Party LET nameščena v programu ali sistemu, ki ga odpre.</p>
+      </details>
+      <p id="font-status" class="status" role="status">Preverjam pisavo Party LET …</p>
+    </form>
+
+    <section class="preview" aria-labelledby="preview-heading">
+      <div class="section-heading">
+        <h2 id="preview-heading">Predogled</h2>
+        <span class="dimensions">1080 × 1080 px</span>
+      </div>
+      <div id="canvas-frame" class="canvas-frame">
+        <canvas id="graphic" width="1080" height="1080" role="img" aria-label="Predogled grafike za Vegova sliši"></canvas>
+      </div>
+      <p id="fit-status" class="notice" role="status" hidden></p>
+      <div class="exports">
+        <button id="png" type="button" disabled>Prenesi PNG</button>
+        <button id="svg" type="button" disabled>Prenesi SVG</button>
+      </div>
+      <p id="export-status" class="status" role="status" hidden></p>
+    </section>
+  </main>
+</body>
+</html>
