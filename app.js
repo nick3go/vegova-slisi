@@ -350,14 +350,24 @@ function updateFontStatus(message) {
 }
 
 async function loadInstalledFont() {
+  let source = "local";
   try {
     installedFont = await new FontFace("Vegova Party LET",
-      'local("Party LET Plain"), local("PartyLetPlain"), local("Party LET")').load();
+      'url("PartyLET-plain.ttf") format("truetype")').load();
     document.fonts.add(installedFont);
+    source = "web";
   } catch {
-    // Browsers may restrict access to installed fonts.
+    try {
+      installedFont = await new FontFace("Vegova Party LET",
+        'local("Party LET Plain"), local("PartyLetPlain"), local("Party LET")').load();
+      document.fonts.add(installedFont);
+    } catch {
+      // Browsers may restrict access to local fonts.
+    }
   }
-  if (!fontInput.files.length) updateFontStatus();
+  if (!fontInput.files.length) {
+    updateFontStatus(source === "web" ? "Uporabljam Party LET iz spletne datoteke." : undefined);
+  }
 }
 
 async function loadSelectedFont() {

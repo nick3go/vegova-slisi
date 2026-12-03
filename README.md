@@ -10,6 +10,6 @@ Meni **Naloži primer** poustvari tri izvirne predloge iz Inkscapa. Primeri ob s
 
 ## Pisava
 
-Urejevalnik najprej poskusi uporabiti nameščeno pisavo Party LET. Če brskalnik do nje nima dostopa, lahko v razdelku **Pisava Party LET** odpreš svojo datoteko pisave (`.ttf`, `.otf`, `.woff` ali `.woff2`). Brez nje se uporabi Georgia. Izbrana datoteka ostane v pomnilniku brskalnika do ponovnega nalaganja strani. V repozitoriju in izvoženih datotekah ni datoteke pisave.
+Spletna stran vključuje datoteko Party LET, zato jo obiskovalci z dovoljenjem za uporabo dobijo samodejno. Če brskalnik datoteke ne more naložiti, lahko v razdelku **Pisava Party LET** odpreš svojo datoteko pisave (`.ttf`, `.otf`, `.woff` ali `.woff2`). Brez nje se uporabi Georgia. Izbrana datoteka ostane v pomnilniku brskalnika do ponovnega nalaganja strani.
 
-PNG zajame pisavo, ki jo vidiš v predogledu. Za enak prikaz Party LET v SVG-ju mora biti pisava na voljo tudi v programu ali sistemu, ki ga odpre. Če je predogled uporabil Georgio, jo zahteva tudi izvoženi SVG.
+PNG zajame pisavo, ki jo vidiš v predogledu. Izvoženi SVG se sklicuje na družino Party LET, zato mora biti ta pisava na voljo tudi v programu ali sistemu, ki ga odpre. Če je predogled uporabil Georgio, jo zahteva tudi izvoženi SVG.
